@@ -45,6 +45,7 @@ import (
 	"github.com/goto/guardian/plugins/providers/noop"
 	"github.com/goto/guardian/plugins/providers/optimus"
 	"github.com/goto/guardian/plugins/providers/oss"
+	"github.com/goto/guardian/plugins/providers/ranger"
 	"github.com/goto/guardian/plugins/providers/shield"
 	"github.com/goto/guardian/plugins/providers/tableau"
 )
@@ -148,6 +149,7 @@ func InitServices(deps ServiceDeps) (*Services, error) {
 		googlegroup.NewProvider(domain.ProviderTypeGoogleGroup, deps.Crypto, deps.Logger),
 		guardian.NewProvider(domain.ProviderTypeGuardian, resourceService, deps.Logger),
 		custom_http.NewProvider(domain.ProviderTypeCustomHTTP, deps.Logger),
+		ranger.NewProvider(domain.ProviderTypeRanger, deps.Crypto),
 	}
 
 	iamManager := identities.NewManager(deps.Crypto, deps.Validator)

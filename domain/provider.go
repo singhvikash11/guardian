@@ -28,6 +28,7 @@ const (
 	ProviderTypeGuardian    = "guardian"
 	ProviderTypeCustomHTTP  = "custom_http"
 	ProviderTypeOptimus     = "optimus"
+	ProviderTypeRanger      = "ranger"
 )
 
 // Role is the configuration to define a role and mapping the permissions in the provider
