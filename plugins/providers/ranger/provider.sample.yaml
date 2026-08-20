@@ -1,0 +1,33 @@
+# Sample Apache Ranger provider config for Guardian.
+# Register with: guardian provider create --file provider.sample.yaml
+#
+# Ranger connection details (base URL, user, password) are read from the
+# `credentials` block below. The password is encrypted at rest by Guardian.
+type: ranger
+urn: my-ranger
+labels:
+  entity: data-platform
+  landscape: prod
+credentials:
+  host: http://ranger-admin:6080   # Ranger admin base URL
+  username: admin                  # Ranger admin user with role-management permission
+  password: admin-password         # encrypted at rest by Guardian
+appeal:
+  allow_permanent_access: false
+  allow_active_access_extension_in: "168h" # 7 days; Go duration units only (h/m/s), no "d"
+resources:
+  - type: role
+    policy:
+      id: my_policy
+      version: 1
+    roles:
+      - id: member
+        name: Member
+        description: 'Adds the user as a member of the Ranger role'
+        permissions:
+          - member
+      - id: admin
+        name: Admin
+        description: 'Adds the user as an admin of the Ranger role (can manage the role)'
+        permissions:
+          - admin
